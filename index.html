@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Проверьте импорт коротких ссылок, запись перехода и восстановление из резервной копии на учебном стенде Shlink.">
+  <title>Shlink | Стенд восстановления коротких ссылок</title>
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./film.js" defer></script>
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">К проверке</a>
+  <header class="top">
+    <div class="top-blur" aria-hidden="true"></div>
+    <div class="top-inner wrap">
+      <a class="wordmark" href="#home" aria-label="Стенд Shlink, начало страницы"><span aria-hidden="true" class="link-symbol"></span>Shlink</a>
+      <nav aria-label="Основная навигация"><a href="#workspace">Стенд</a><a href="#proof">Протокол</a></nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <video id="hero-film" class="hero-film" poster="./assets/hero.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-desktop="./assets/hero.mp4" data-mobile="./assets/hero-mobile.mp4"></video>
+      <div class="wrap hero-content">
+        <p class="hero-label">Shlink <span>5.1.9</span></p>
+        <h1 id="hero-title">Короткие ссылки после сбоя</h1>
+        <p class="hero-description">Импортируйте учебный набор и проверьте, что после сбоя сохраняются адреса, метки и переходы.</p>
+        <a class="primary hero-cta" href="#workspace">Открыть стенд <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="wrap hero-footer">
+        <span class="film-note">РЕЗЕРВИРОВАНИЕ И ВОССТАНОВЛЕНИЕ</span>
+        <button id="video-toggle" class="video-toggle" type="button" aria-controls="hero-film" hidden><span class="play-glyph" aria-hidden="true"></span><span id="video-label">Воспроизвести видео</span></button>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace wrap" tabindex="-1" aria-labelledby="demo-title">
+      <div class="section-intro">
+        <h2 id="demo-title">Проверка в браузере</h2>
+        <p>Данные хранятся во вкладке. Для нового прогона обновите страницу.</p>
+      </div>
+      <div class="workbench">
+        <div class="work-steps" aria-label="Действия проверки">
+          <ol class="demo-steps">
+            <li><div class="step-copy"><span class="step-index" aria-hidden="true">01</span><div><h3>Импорт CSV</h3><p>Все 500 строк, включая повтор и ошибочный URL.</p></div></div><button id="import-csv" class="action strong" type="button">Импортировать CSV</button></li>
+            <li><div class="step-copy"><span class="step-index" aria-hidden="true">02</span><div><h3>Контрольный переход</h3><p>Проверьте назначение и запись перехода.</p></div></div><div class="step-tools"><label class="visually-hidden" for="short-link">Контрольная ссылка</label><select id="short-link" disabled><option value="utm-demo">/utm-demo</option><option value="ru-title">/ru-title</option><option value="demo-004">/demo-004</option></select><button id="test-redirect" class="action" type="button" disabled>Открыть ссылку</button></div></li>
+            <li><div class="step-copy"><span class="step-index" aria-hidden="true">03</span><div><h3>Резервная копия</h3><p>Сохраните снимок ссылок и статистики.</p></div></div><div class="step-tools"><button id="make-backup" class="action" type="button" disabled>Создать копию</button><a id="download-backup" hidden download="shlink-demo-backup.json">Скачать JSON</a></div></li>
+            <li><div class="step-copy"><span class="step-index" aria-hidden="true">04</span><div><h3>Восстановление</h3><p>Очистите демобазу и восстановите её из копии.</p></div></div><div class="step-tools"><button id="clear-store" class="action" type="button" disabled>Очистить демобазу</button><button id="restore-backup" class="action" type="button" disabled>Восстановить</button></div></li>
+          </ol>
+        </div>
+        <aside class="telemetry" aria-labelledby="telemetry-title">
+          <h3 id="telemetry-title"><span class="led" aria-hidden="true"></span>Состояние демобазы</h3>
+          <dl class="demo-metrics">
+            <div><dt>Строк CSV</dt><dd id="rows-count">0</dd></div>
+            <div><dt>Активных ссылок</dt><dd id="links-count">0</dd></div>
+            <div><dt>Отклонений</dt><dd id="skipped-count">0</dd></div>
+            <div><dt>Переходов</dt><dd id="visits-count">0</dd></div>
+          </dl>
+          <p id="demo-status" class="demo-status" role="status">Начните с импорта учебного CSV.</p>
+          <section id="demo-destination" class="demo-destination" aria-labelledby="destination-title" hidden>
+            <div class="signal-line" aria-hidden="true"></div>
+            <h4 id="destination-title">Назначение перехода</h4>
+            <p><strong id="redirect-slug"></strong> <span>→ HTTP 302 в демонстрации</span></p>
+            <p id="redirect-url"></p>
+            <dl><div><dt>Заголовок</dt><dd id="redirect-name"></dd></div><div><dt>Метки</dt><dd id="redirect-tags"></dd></div></dl>
+          </section>
+          <a class="csv-link" href="./links.csv" download>Скачать исходный CSV</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="proof" class="proof wrap" aria-labelledby="proof-title">
+      <div class="proof-copy">
+        <h2 id="proof-title">Проверка на Shlink 5.1.9</h2>
+        <p>В отдельном экземпляре Shlink восстановили 498 ссылок и один тестовый переход. Адреса, UTM-параметры, заголовки и метки сохранились.</p>
+        <p class="proof-note">Для переноса действующего домена нужен доступ к DNS. Состав истории стороннего провайдера зависит от его выгрузки.</p>
+      </div>
+      <figure><img src="./shlink-acceptance.png" width="1120" height="650" loading="lazy" alt="Протокол локального прогона: из 500 строк восстановлены 498 ссылок, сохранён один переход, проверены HTTP 302 и целостность SQLite."></figure>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Учебный стенд на синтетических данных</span><a href="#home">В начало ↑</a></footer>
+</body>
+</html>
