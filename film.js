@@ -54,8 +54,20 @@ new IntersectionObserver(([entry]) => {
   syncPlayback();
 }, { threshold: .12 }).observe(hero);
 
+const dock = document.querySelector('.lower-dock');
+const dockLinks = [...dock.querySelectorAll('a')];
+const proof = document.querySelector('#proof');
+
 function theme() {
   head.dataset.surface = hero.getBoundingClientRect().bottom > head.offsetHeight ? 'dark' : 'light';
+  const proofTop = proof.getBoundingClientRect().top;
+  const reachesPageEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 16;
+  const onProof = proofTop < innerHeight * .42 || (reachesPageEnd && proofTop < innerHeight - 80);
+  dock.dataset.second = String(onProof);
+  for (const [index, link] of dockLinks.entries()) {
+    if (index === Number(onProof)) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
 window.addEventListener('scroll', theme, { passive: true });
 window.addEventListener('resize', theme);

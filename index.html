@@ -13,7 +13,7 @@
 <body>
   <a class="skip" href="#workspace">К проверке</a>
   <header class="top">
-    <div class="top-blur" aria-hidden="true"></div>
+    <span class="top-blur top-blur-soft" aria-hidden="true"></span><span class="top-blur top-blur-mid" aria-hidden="true"></span><span class="top-blur top-blur-deep" aria-hidden="true"></span>
     <div class="top-inner wrap">
       <a class="wordmark" href="#home" aria-label="Стенд Shlink, начало страницы"><span aria-hidden="true" class="link-symbol"></span>Shlink</a>
       <nav aria-label="Основная навигация"><a href="#workspace">Стенд</a><a href="#proof">Протокол</a></nav>
@@ -31,7 +31,6 @@
         <a class="primary hero-cta" href="#workspace">Открыть стенд <span aria-hidden="true">↘</span></a>
       </div>
       <div class="wrap hero-footer">
-        <span class="film-note">РЕЗЕРВИРОВАНИЕ И ВОССТАНОВЛЕНИЕ</span>
         <button id="video-toggle" class="video-toggle" type="button" aria-controls="hero-film" hidden><span class="play-glyph" aria-hidden="true"></span><span id="video-label">Воспроизвести видео</span></button>
       </div>
     </section>
@@ -58,6 +57,10 @@
             <div><dt>Отклонений</dt><dd id="skipped-count">0</dd></div>
             <div><dt>Переходов</dt><dd id="visits-count">0</dd></div>
           </dl>
+          <div class="transfer-track" id="transfer-track" aria-hidden="true" data-phase="idle">
+            <div class="transfer-wire"></div><span class="transfer-packet"></span>
+            <i></i><i></i><i></i><i></i>
+          </div>
           <p id="demo-status" class="demo-status" role="status">Начните с импорта учебного CSV.</p>
           <section id="demo-destination" class="demo-destination" aria-labelledby="destination-title" hidden>
             <div class="signal-line" aria-hidden="true"></div>
@@ -71,7 +74,7 @@
       </div>
     </section>
 
-    <section id="proof" class="proof wrap" aria-labelledby="proof-title">
+    <section id="proof" class="proof wrap" tabindex="-1" aria-labelledby="proof-title">
       <div class="proof-copy">
         <h2 id="proof-title">Проверка на Shlink 5.1.9</h2>
         <p>В отдельном экземпляре Shlink восстановили 498 ссылок и один тестовый переход. Адреса, UTM-параметры, заголовки и метки сохранились.</p>
@@ -81,5 +84,10 @@
     </section>
   </main>
   <footer class="wrap footer"><span>Учебный стенд на синтетических данных</span><a href="#home">В начало ↑</a></footer>
+  <nav class="lower-dock" aria-label="Разделы на телефоне">
+    <span class="dock-selection" aria-hidden="true"></span>
+    <a href="#workspace" aria-current="location" aria-label="Стенд"><span class="dock-icon dock-lab" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Стенд</span></a>
+    <a href="#proof" aria-label="Протокол"><span class="dock-icon dock-proof" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Протокол</span></a>
+  </nav>
 </body>
 </html>

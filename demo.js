@@ -51,6 +51,42 @@ function visitCount(links) {
   return [...links.values()].reduce((total, link) => total + link.visits, 0);
 }
 
+const track = byId('transfer-track');
+const packet = track.querySelector('.transfer-packet');
+const stepIndices = [...document.querySelectorAll('.step-index')];
+const transferMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const phases = {
+  import: { index: 0, start: 0, end: .35 },
+  redirect: { index: 1, start: .19, end: .66 },
+  backup: { index: 2, start: .38, end: 1 },
+  empty: { index: 3, start: 1, end: 0 },
+  restore: { index: 3, start: 1, end: 0 },
+};
+
+function signalTransfer(phase) {
+  track.dataset.phase = phase;
+  const { index, start, end } = phases[phase];
+  const activeStep = stepIndices[index];
+  const motionTargets = [packet, ...stepIndices];
+  for (const target of motionTargets) target.getAnimations().forEach(animation => animation.cancel());
+  if (transferMotion.matches) return;
+  const travel = track.clientWidth - packet.offsetWidth;
+  packet.animate([
+    { transform: `translateX(${start * travel}px) scaleX(.7)`, opacity: 0 },
+    { opacity: 1, offset: .19 },
+    { transform: `translateX(${end * travel}px) scaleX(1.2)`, opacity: .9, offset: .76 },
+    { transform: `translateX(${end * travel}px) scaleX(.4)`, opacity: 0 },
+  ], { duration: phase === 'restore' ? 960 : 760, easing: 'cubic-bezier(.27,.65,.25,1)' });
+  activeStep.animate([
+    { color: '#143f38', backgroundColor: '#defa9c', boxShadow: '0 0 0 6px #cbef7d52' },
+    { color: '#143f38', backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
+  ], { duration: 750, easing: 'ease-out' });
+}
+
+transferMotion.addEventListener('change', ({ matches }) => {
+  if (matches) for (const target of [packet, ...stepIndices]) target.getAnimations().forEach(animation => animation.cancel());
+});
+
 function render() {
   const selected = byId('short-link');
   byId('rows-count').textContent = state.rows;
@@ -98,6 +134,7 @@ byId('import-csv').addEventListener('click', async () => {
       }
     }
     Object.assign(state, { links, repeated, invalid, rows: rows.length });
+    signalTransfer('import');
     status(`Импортировано ${links.size}. Повторяющихся коротких имён ${repeated}, некорректных адресов ${invalid}.`);
   } catch (error) {
     status(error instanceof TypeError ? 'Учебный CSV не загрузился. Повторите импорт.' : error.message, true);
@@ -113,6 +150,7 @@ byId('test-redirect').addEventListener('click', () => {
   if (!link) return;
   link.visits += 1;
   state.lastVisited = link.slug;
+  signalTransfer('redirect');
   status(`Переход по /${link.slug} записан. Проверьте адрес назначения и метки ниже.`);
   render();
 });
@@ -125,6 +163,7 @@ byId('make-backup').addEventListener('click', () => {
   const download = byId('download-backup');
   download.href = state.attachment;
   download.hidden = false;
+  signalTransfer('backup');
   status(`Копия готова. В ней ${state.links.size} ссылок и ${visitCount(state.links)} тестовых переходов.`);
   render();
 });
@@ -132,6 +171,7 @@ byId('make-backup').addEventListener('click', () => {
 byId('clear-store').addEventListener('click', () => {
   state.links.clear();
   state.lastVisited = null;
+  signalTransfer('empty');
   status('Демобаза очищена. Ссылок и переходов 0. Копия готова к восстановлению.');
   render();
 });
@@ -141,6 +181,7 @@ byId('restore-backup').addEventListener('click', () => {
   state.links = new Map(links.map((link) => [link.slug, link]));
   state.lastVisited = state.backup.lastVisited;
   const visits = visitCount(state.links);
+  signalTransfer('restore');
   status(`Восстановлено ${state.links.size} ссылок, сохранено тестовых переходов: ${visits}. Адреса, заголовки и метки совпадают с копией.`);
   render();
 });
